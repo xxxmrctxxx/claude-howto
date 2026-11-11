@@ -9,7 +9,7 @@
     "build": "next build",
     "postbuild": "node scripts/add-csp.mjs",
     "serve": "node scripts/serve-static.mjs",
-    "lint": "eslint src tests e2e auth functions",
+    "lint": "eslint src tests e2e",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -43,8 +43,7 @@
     "eslint-config-next": "16.4.3",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.0.5",
-    "wrangler": "4.160.0"
+    "vitest": "^5.0.5"
   },
   "description": "Claude HowTo Academy — học Claude AI và Claude Code bằng tiếng Việt",
   "overrides": {
