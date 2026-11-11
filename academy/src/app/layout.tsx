@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   description:
     "Học Claude AI và Claude Code bằng tiếng Việt: học bằng hình ảnh, hiểu bằng ví dụ, thực hành, kiểm tra và ứng dụng thực tế.",
   applicationName: "Claude HowTo Academy",
+  // Links to external docs do not reveal which lesson the learner was on.
+  referrer: "same-origin",
 };
 
 export const viewport: Viewport = {

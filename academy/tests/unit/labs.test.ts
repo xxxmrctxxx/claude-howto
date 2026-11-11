@@ -3,11 +3,15 @@ import { DEBUG_CHALLENGES } from "@/content/labs/debug-challenges";
 import { PROMPT_SCENARIOS } from "@/content/labs/prompt-scenarios";
 import { workflowA, workflowB } from "@/content/labs/token-scenario";
 import { PLACEMENT_QUESTIONS, recommend } from "@/content/placement";
-import { WORKER_SOURCE, type TestResult } from "@/lib/engine/code/runner";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { TestResult } from "@/lib/engine/code/runner";
 import { detectBlocks, evaluatePrompt, RECOMMENDED_ORDER } from "@/lib/engine/prompt/evaluate";
 import { conversationCost, estimateTokens, illustrativeTokens } from "@/lib/engine/tokens/estimate";
 
-/** Execute the exact worker harness in Node with a fake `self`. */
+const WORKER_SOURCE = readFileSync(join(process.cwd(), "public", "sandbox", "code-runner.js"), "utf8");
+
+/** Execute the exact worker file in Node with a fake `self`. */
 function runHarness(code: string, tests: { name: string; call: string; expected: unknown }[]): TestResult[] {
   let out: TestResult[] = [];
   const self: { postMessage: (r: TestResult[]) => void; onmessage?: (e: { data: unknown }) => void } = { postMessage: (r) => (out = r) };

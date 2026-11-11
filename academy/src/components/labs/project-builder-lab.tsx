@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CopyButton } from "@/components/lesson/copy-button";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
+import { SandboxPreview } from "@/components/labs/sandbox-preview";
 import { Progress } from "@/components/ui/progress";
 import { PROJECT, PROJECT_STEPS } from "@/content/labs/project-steps";
 import { runHtmlChecks, type HtmlCheckResult } from "@/lib/engine/code/html-checks";
@@ -172,7 +173,7 @@ export function ProjectBuilderLab() {
               )}
               {preview && (
                 <div className="mt-3">
-                  <iframe title="Xem trước trang của bạn" sandbox="allow-scripts allow-forms" srcDoc={html} className="h-96 w-full rounded-xl border border-border bg-white" />
+                  <SandboxPreview html={html} title="Xem trước trang của bạn" />
                   <p className="mt-1 text-xs text-muted-foreground">
                     Bản xem trước chạy trong sandbox cô lập: localStorage có thể bị chặn ở đây. Hãy lưu thành file .html và mở bằng trình duyệt để thử lưu dữ liệu.
                   </p>

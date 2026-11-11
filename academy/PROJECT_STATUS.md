@@ -1,6 +1,6 @@
 # Trạng thái dự án — Claude HowTo Academy
 
-Cập nhật: 04/11/2026. File này được cập nhật sau mỗi phase để phiên làm việc sau có thể tiếp tục.
+Cập nhật: 11/11/2026. File này được cập nhật sau mỗi phase để phiên làm việc sau có thể tiếp tục.
 
 ## Tổng quan
 
@@ -72,7 +72,7 @@ Thông tin về model (danh sách, mô tả, độ trễ, giá API, context wind
 - **Bài tập**: đáp án tham khảo đạt rubric của chính nó, còn khung gợi ý (placeholder) thì không — chống rubric quá dễ.
 - **Mô phỏng dữ liệu**: mỗi mô phỏng giải được đúng như khai báo (nhãn tồn tại, nhiệm vụ terminal hoàn thành bằng lệnh gợi ý, prompt-lab: đáp án ≥ 80%, khung ban đầu < 80%).
 - **Câu hỏi terminal-task**: lệnh tham khảo đạt mọi điều kiện, và trạng thái ban đầu chưa đạt sẵn.
-- **Số lượng**: 523 unit test (Vitest) và 371 E2E (Playwright, 3 test bỏ qua có chủ đích theo thiết bị).
+- **Số lượng**: 527 unit test (Vitest) và 377 E2E (Playwright, 3 test bỏ qua có chủ đích theo thiết bị).
 - **E2E** (Playwright, desktop + mobile): 6 mô phỏng Chương 1, mốc hoàn thành chương (6 bài × 50 XP + 100 XP), điều hướng, 404, tìm kiếm bằng bàn phím, quiz thích ứng đủ 15 câu không lặp + reload giữa chừng, mô phỏng lắp ráp prompt, bài tập, ghi chú/bookmark/hoàn thành sau reload, 5 lab, dark mode, responsive (không tràn ngang), ngân sách hiệu năng trang chủ, axe WCAG 2.1 AA ở chế độ sáng và tối; Chương 5: 9 bài đủ 12 phần + sơ đồ, 2 terminal mô phỏng, đối chiếu nguồn (verify), chọn tình huống, phân loại, sắp thứ tự, và một câu terminal-task chấm trong quiz; Chương 8: 8 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (phân loại, đối chiếu nguồn, đánh dấu, chọn tình huống) và XP mô phỏng tính đúng một lần. Chương 6: 9 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (gồm terminal git) và câu terminal-task với nhánh + commit. Chương 7: 8 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (đối chiếu nguồn, chọn tình huống, phân loại 6 nhóm, terminal tạo SKILL.md, đánh dấu, sắp thứ tự). Chương 2: 7 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (chọn tình huống, đối chiếu nguồn, phân loại). Chương 4: 7 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (chọn tình huống, đánh dấu, phân loại, đối chiếu nguồn, sắp thứ tự). Chương 9: 8 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (gồm terminal dựng khung dự án và commit). Chương 10: 6 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (phân loại, đánh dấu, đối chiếu nguồn, chọn tình huống). Chương 11: 7 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (đối chiếu nguồn, đánh dấu, chọn kênh, phân loại mẫu workflow, sắp thứ tự vòng tool use, terminal cấu hình an toàn). Chương 12: 7 bài đủ 12 phần + sơ đồ, mọi mô phỏng giải được (phân loại, đánh dấu, sắp thứ tự, chọn tình huống); trang lộ trình không còn bài “Sắp ra mắt” và bài cuối có liên kết.
 - **Chặn bundle phình to**: test tĩnh từ chối mọi file `"use client"` import registry hoặc chỉ mục tìm kiếm; test kiểm tra catalog khớp registry (tiêu đề, link, 12 mã phần).
 
@@ -84,6 +84,7 @@ Thông tin về model (danh sách, mô tả, độ trễ, giá API, context wind
 - Tiến độ chỉ lưu trong trình duyệt (localStorage); đổi máy cần xuất/nhập file JSON.
 - Bản xem trước trong Project Builder chạy trong iframe sandbox nên localStorage của trang người học có thể bị chặn ở đó.
 - Monaco được tự host (khoảng 25 MB trong `out/monaco`), chỉ tải ở trang Debug Challenge.
+- Bảo mật trên GitHub Pages: Content Security Policy đặt bằng thẻ `<meta>` (xem ARCHITECTURE.md), nhưng thẻ meta không hỗ trợ `frame-ancestors` và Pages không cho đặt header, nên chưa chặn được việc trang khác nhúng Academy vào iframe. Trang và mã nguồn đều công khai; muốn giới hạn người xem thật sự (đăng nhập) phải chuyển sang dịch vụ có kiểm soát truy cập, ví dụ Cloudflare Pages + Cloudflare Access — mật khẩu viết bằng JavaScript trên trang tĩnh không phải là bảo vệ thật.
 
 ## Bước tiếp theo đề xuất
 
