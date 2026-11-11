@@ -21,6 +21,12 @@ export function SiteFooter() {
           <a className="hover:text-foreground" href="https://platform.claude.com/docs" target="_blank" rel="noreferrer">
             Tài liệu Anthropic
           </a>
+          {/* Only in the Cloudflare build, where the login layer serves /dang-xuat (see CLOUDFLARE_SETUP.md). */}
+          {process.env.NEXT_PUBLIC_LOGIN === "1" && (
+            <a className="hover:text-foreground" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/dang-xuat`}>
+              Đăng xuất
+            </a>
+          )}
         </nav>
       </div>
     </footer>

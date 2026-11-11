@@ -1,0 +1,52 @@
+name: Deploy Academy to Cloudflare Pages
+
+# Publishes the Academy behind the admin-issued, IP-bound OTP login
+# (academy/auth, academy/functions). Setup: academy/CLOUDFLARE_SETUP.md.
+# Does nothing until the repository variable CLOUDFLARE_D1_DATABASE_ID is set.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'academy/**'
+      - '.github/workflows/academy-cloudflare.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    if: ${{ vars.CLOUDFLARE_D1_DATABASE_ID != '' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: academy
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: academy/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Build the site (served at the domain root)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_LOGIN: '1'
+      - name: Point wrangler.toml at the D1 database
+        run: sed -i "s/00000000-0000-0000-0000-000000000000/${{ vars.CLOUDFLARE_D1_DATABASE_ID }}/" wrangler.toml
+      - name: Apply database migrations
+        run: npx wrangler d1 migrations apply academy-auth --remote
+      - name: Deploy
+        run: npx wrangler pages deploy out --project-name claude-howto-academy --branch main
